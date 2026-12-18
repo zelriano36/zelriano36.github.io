@@ -1,50 +1,68 @@
 :root {
-    --bg: #111;
-    --surface: #1b1b1b;
-    --surface-2: #171717;
-    --text: #f5f5f5;
-    --muted: #ccc;
-    --accent: #d89b4a;
-    --radius: 12px;
+    --bg: #05030c;
+    --text: #f3eaff;
+    --muted: #b9a6e0;
+    --a: #ff8a1f;
+    --b: #4da6ff;
+    --glass: #ffffff0f;
+    --glass-hover: #ffffff1a;
+    --border: #ffffff22;
+    --radius: 20px;
 }
 
 * { box-sizing: border-box; }
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background: var(--bg);
+    min-height: 100vh;
+    font-family: "Segoe UI", system-ui, sans-serif;
     color: var(--text);
+    background:
+        radial-gradient(circle at 15% 0, #170a35 0, transparent 45%),
+        radial-gradient(circle at 90% 25%, #041c2b 0, transparent 40%),
+        linear-gradient(135deg, #05030c, #0f0d2a 60%, #061726);
+    background-attachment: fixed;
 }
 
 main { padding: 0 20px; }
 
 nav {
-    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #ffffff0d;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid #ffffff1a;
     padding: 15px 20px;
 }
 
 nav ul {
     list-style: none;
     display: flex;
-    gap: 20px;
+    gap: 24px;
     margin: 0;
     padding: 0;
     flex-wrap: wrap;
 }
 
 nav a {
-    color: white;
+    color: var(--text);
     text-decoration: none;
     font-weight: bold;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-size: .85rem;
+    transition: .2s;
 }
 
 nav a:hover,
-nav a[aria-current="page"] { color: var(--accent); }
+nav a[aria-current="page"] {
+    color: var(--a);
+    text-shadow: 0 0 10px var(--a);
+}
 
-h1, h2 { color: var(--accent); }
+h1, h2 { color: var(--a); }
 
-/* Accueil */
 .hero {
     max-width: 1000px;
     margin: 60px auto;
@@ -52,7 +70,15 @@ h1, h2 { color: var(--accent); }
     text-align: center;
 }
 
-.hero h1 { font-size: 3rem; margin-bottom: 15px; }
+.hero h1 {
+    font-size: 3.6rem;
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, var(--a), var(--b));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 18px #4da6ff55);
+}
 
 .hero p {
     max-width: 700px;
@@ -68,16 +94,46 @@ h1, h2 { color: var(--accent); }
     flex-wrap: wrap;
 }
 
-.hero-buttons a {
+.hero-buttons a,
+.mod-card a,
+.projects-card a,
+.buttons a {
     display: inline-block;
     padding: 12px 20px;
-    border-radius: 8px;
+    border-radius: 14px;
     text-decoration: none;
     font-weight: bold;
+    transition: .2s;
 }
 
-.btn-primary { background: var(--accent); color: #111; }
-.btn-secondary { background: #1f1f1f; color: var(--text); border: 1px solid #333; }
+.btn-primary,
+.mod-card a,
+.projects-card a,
+.buttons a {
+    background: linear-gradient(90deg, var(--a), var(--b));
+    color: #05030c;
+    box-shadow: 0 0 20px #ff8a1f55;
+}
+
+.btn-primary:hover,
+.mod-card a:hover,
+.projects-card a:hover,
+.buttons a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 28px #4da6ff77;
+}
+
+.btn-secondary {
+    background: #ffffff14;
+    color: var(--text);
+    border: 1px solid #ffffff2e;
+    backdrop-filter: blur(8px);
+}
+
+.btn-secondary:hover {
+    border-color: var(--a);
+    color: var(--a);
+}
 
 .sections {
     max-width: 1000px;
@@ -88,30 +144,48 @@ h1, h2 { color: var(--accent); }
     gap: 20px;
 }
 
-.card {
-    background: var(--surface);
-    padding: 25px;
+.card,
+.mod-card,
+.projects-card,
+.mod-description-box {
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
     border-radius: var(--radius);
+    transition: .25s;
 }
 
+.card,
+.mod-card:hover,
+.projects-card:hover { }
+
+.card { padding: 25px; }
 .card h2 { margin-top: 0; }
-.card p { color: #ddd; line-height: 1.6; }
+.card p { color: var(--muted); line-height: 1.6; }
 
 .card a {
     display: inline-block;
     margin-top: 15px;
-    color: var(--accent);
+    color: var(--a);
     text-decoration: none;
     font-weight: bold;
+}
+
+.card:hover,
+.mod-card:hover,
+.projects-card:hover {
+    background: var(--glass-hover);
+    transform: translateY(-6px);
+    border-color: var(--b);
+    box-shadow: 0 0 26px #4da6ff50, inset 0 0 20px #ff8a1f14;
 }
 
 footer {
     text-align: center;
     padding: 30px 20px;
-    color: #888;
+    color: var(--muted);
 }
 
-/* Pages en-tête */
 .page-header {
     max-width: 1000px;
     margin: 40px auto 20px;
@@ -122,7 +196,6 @@ footer {
 .page-header h1 { margin-bottom: 10px; }
 .page-header p { color: var(--muted); margin: 0; }
 
-/* Grilles de cartes (mods, projets, jeux) */
 .mods-grid,
 .projets-grid {
     max-width: 1000px;
@@ -133,12 +206,7 @@ footer {
 }
 
 .mod-card,
-.projects-card {
-    background: var(--surface);
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-}
+.projects-card { overflow: hidden; }
 
 .mod-card img,
 .projects-card img {
@@ -146,7 +214,7 @@ footer {
     height: 180px;
     object-fit: cover;
     display: block;
-    background: #222;
+    background: #00000033;
 }
 
 .mod-card-content,
@@ -161,20 +229,9 @@ footer {
 
 .mod-card p,
 .projects-card p {
-    color: #ddd;
+    color: var(--muted);
     line-height: 1.6;
     margin-bottom: 15px;
-}
-
-.mod-card a,
-.projects-card a {
-    display: inline-block;
-    background: var(--accent);
-    color: #111;
-    padding: 10px 16px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: bold;
 }
 
 .coming-soon {
@@ -182,10 +239,9 @@ footer {
     max-width: 1000px;
     margin: 0 auto 50px;
     padding: 0 20px;
-    color: #aaa;
+    color: var(--muted);
 }
 
-/* Page d'un mod */
 .mod-content,
 .mod-description-box {
     max-width: 900px;
@@ -198,7 +254,7 @@ footer {
 .mod-hero-image {
     width: 180px;
     margin: 0 auto 20px;
-    border-radius: var(--radius);
+    border-radius: 14px;
 }
 
 .buttons {
@@ -209,22 +265,12 @@ footer {
     margin: 20px 0;
 }
 
-.buttons a {
-    display: inline-block;
-    background: var(--accent);
-    color: #111;
-    padding: 12px 18px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: bold;
-}
-
 .mod-description-box {
-    background: var(--surface);
     padding: 25px;
-    border-radius: var(--radius);
     line-height: 1.7;
 }
+
+.mod-description-box:hover { transform: none; }
 
 .mod-description-box img {
     max-width: 100%;
@@ -238,5 +284,5 @@ footer {
 
 @media (max-width: 600px) {
     nav ul { flex-direction: column; gap: 10px; }
-    .hero h1 { font-size: 2.2rem; }
+    .hero h1 { font-size: 2.4rem; }
 }
